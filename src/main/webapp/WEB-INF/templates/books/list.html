@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/main}">
+<head><meta charset="UTF-8"></head>
+<body>
+<div layout:fragment="dynamicHeader">
+    <div th:replace="~{fragments/header :: headerInfo('Danh Sách Đầu Sách')}"></div>
+</div>
+<main layout:fragment="content">
+    <h2>Kho sách hiện tại</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá bán (VNĐ)</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}" th:classappend="${book.price >= 300000} ? 'highlight-row' : ''">
+            <td th:text="${book.id}"></td>
+            <td th:text="${book.name}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')}"></td>
+            <td><a th:href="@{/books/{id}(id=${book.id})}">Xem chi tiết</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
